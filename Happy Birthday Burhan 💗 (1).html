@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Burhan 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cherry:#8f0f23;--deep:#5e0a18;--cream:#fff1dc;--pink:#f4b6c2;--gold:#ffd98a;--wood:#4a1c14;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cherry:#8f0f23;--deep:#5e0a18;--cream:#fff1dc}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 0%,var(--cherry),var(--deep));color:var(--cream);font-family:Quicksand,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.script{font-family:Pacifico,cursive}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 84px;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s}
+.page.on{opacity:1;pointer-events:auto}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--cream);background:transparent;color:var(--cream);font-size:20px}
+nav button:disabled{opacity:.3}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--cream);opacity:.35;transition:.3s}.dots i.on{opacity:1;transform:scale(1.35)}
+h1{font-size:clamp(34px,11vw,64px);line-height:1.3;color:var(--cream);text-shadow:0 0 24px rgba(255,217,138,.55)}
+.sub{margin-top:14px;opacity:.85;font-size:15px}
+.btn{margin-top:18px;padding:12px 22px;border-radius:30px;border:0;background:var(--cream);color:var(--cherry);font:700 15px Quicksand,sans-serif}
+.card{background:var(--cream);color:var(--cherry);border-radius:18px;padding:24px 22px;max-width:420px;line-height:1.75;font-weight:500;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card b{display:block;font:22px Pacifico,cursive;margin-bottom:8px}
+h2{font:clamp(24px,7vw,32px) Pacifico,cursive;margin-bottom:12px}
+/* page 2 scene */
+#p2{padding:0}
+#scene{position:relative;width:100%;height:100%;--cw:clamp(140px,42vw,210px);--tw:clamp(78px,24vw,115px);overflow:hidden}
+#cap{position:absolute;top:14px;left:0;right:0;font:clamp(20px,6vw,28px) Pacifico,cursive;z-index:2}
+#clock{position:absolute;top:70px;left:50%;width:112px;margin-left:-56px}
+#clock line{stroke-linecap:round}
+#mh{transform:rotate(-6deg);transform-origin:50px 50px;transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
+#scene.tick #mh{transform:rotate(0)}
+#scene.ring #clock{animation:ring .18s 8}
+@keyframes ring{50%{transform:rotate(7deg)}}
+#digi{position:absolute;top:186px;left:0;right:0;font-weight:700;letter-spacing:2px;font-size:15px;color:var(--gold)}
+.desk{position:absolute;left:0;right:0;bottom:84px;height:92px;background:linear-gradient(#7a3322,var(--wood));border-top:5px solid #9a4a34}
+.cakew{position:absolute;left:50%;bottom:150px;width:var(--cw);margin-left:calc(var(--cw)/-2)}
+.cakew svg{width:100%;overflow:visible;display:block}
+.teddy{position:absolute;bottom:138px;width:var(--tw)}
+.teddy svg{width:100%;display:block}
+.tl{left:-130px;transition:left 1.8s cubic-bezier(.3,1.25,.5,1)}
+.tr{right:-130px;transition:right 1.8s cubic-bezier(.3,1.25,.5,1)}
+#scene.in .tl{left:calc(50% - var(--cw)/2 - var(--tw) + 8px)}
+#scene.in .tr{right:calc(50% - var(--cw)/2 - var(--tw) + 8px)}
+#scene.hop .teddy svg{animation:hop .45s 3}
+@keyframes hop{50%{transform:translateY(-12px) rotate(-3deg)}}
+#knife{position:absolute;left:50%;margin-left:-12px;bottom:100%;width:24px;opacity:0;transform:translateY(0);transition:transform .8s ease-in,opacity .4s;margin-bottom:-6px}
+#scene.knife #knife{opacity:1;transform:translateY(48px)}
+#scene.sl #knife{opacity:0}
+.cut,.hole,.slice{opacity:0;transition:opacity .3s}
+#scene.cut .cut{opacity:1;animation:draw 3s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#scene.cut #knife{animation:saw .3s 10}
+@keyframes saw{50%{margin-left:-6px}}
+#scene.sl .hole{opacity:1}
+#scene.sl .slice{opacity:1;transform:translate(26px,46px) rotate(8deg);transition:opacity .3s,transform 1.2s ease-out}
+#replay{position:absolute;bottom:96px;left:0;right:0;display:none;z-index:3}
+#scene.done #replay{display:block}
+.cakew{transition:transform 1.6s ease-in-out}
+#scene.tog .cakew{transform:translateY(-120px) scale(.62)}
+#scene.tog .tl{left:calc(50% - var(--tw) - 70px)}
+#scene.tog .tr{right:calc(50% - var(--tw) - 70px)}
+#hl{position:absolute;left:50%;bottom:165px;width:140px;margin-left:-70px;height:44px;display:flex;justify-content:space-between;align-items:flex-end;z-index:6}
+#hl i{font-style:normal;color:#ff8fab;font-size:22px;opacity:0;transform:scale(0);text-shadow:0 0 10px rgba(255,143,171,.8)}
+#hl i.on{animation:pop .5s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1) translateY(var(--y))}}
+/* balloons */
+#balloons{position:relative;width:100%;max-width:380px;height:300px}
+.bl{position:absolute;width:64px;height:78px;border-radius:50% 50% 48% 48%;border:0;animation:fl 3.4s ease-in-out infinite;box-shadow:inset -8px -8px 14px rgba(0,0,0,.18)}
+.bl::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:rgba(255,241,220,.6)}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.bl.pop{transform:scale(0);opacity:0;transition:.25s;animation:none}
+#msg{min-height:56px;font:20px Pacifico,cursive;color:var(--gold);margin-top:8px}
+/* report */
+.rep{display:grid;gap:10px;width:100%;max-width:380px}
+.rep div{background:rgba(255,241,220,.12);border:1.5px solid rgba(255,241,220,.5);border-radius:14px;padding:12px 14px;text-align:left;font-weight:700}
+.rep span{font-weight:500;opacity:.85}
+@media (prefers-reduced-motion:reduce){.bl,#scene.hop .teddy svg,#scene.ring #clock{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fw"></canvas>
+
+<section class="page on" id="p1">
+  <h1 class="script">Happy Birthday<br>Burhan 👀💗</h1>
+  <p class="sub">Tap anywhere for more fireworks 🎆</p>
+</section>
+
+<section class="page" id="p2">
+  <div id="scene">
+    <div id="cap">11:59 PM… 🕚</div>
+    <svg id="clock" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#fff1dc" stroke="#d9304f" stroke-width="5"/>
+      <g id="ticks" stroke="#8f0f23" stroke-width="2"></g>
+      <text x="50" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#8f0f23">12</text>
+      <text x="85" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#8f0f23">3</text>
+      <text x="50" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#8f0f23">6</text>
+      <text x="15" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#8f0f23">9</text>
+      <line x1="50" y1="50" x2="50" y2="29" stroke="#8f0f23" stroke-width="4" transform="rotate(-1 50 50)"/>
+      <line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#8f0f23" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="3.5" fill="#d9304f"/>
+    </svg>
+    <div id="digi">11:59</div>
+    <div class="desk"></div>
+    <div class="teddy tl" id="tl"></div>
+    <div class="teddy tr" id="tr"></div>
+    <div class="cakew" id="cakew">
+      <svg id="knife" viewBox="0 0 24 70"><path d="M9 0h6l3 40H6z" fill="#e8e8ef" stroke="#9aa" stroke-width="1"/><rect x="7" y="40" width="10" height="28" rx="4" fill="#d9304f"/></svg>
+    </div>
+    <div id="hl"></div>
+    <button class="btn" id="replay" onclick="startCake()">Watch again ↺</button>
+  </div>
+</section>
+
+<section class="page" id="p3">
+  <div class="card"><b>Burhan,</b>
+    Today is all about you. You are really special, and today felt like the right day to say it.<br>
+    May you always stay happy, may every prayer of yours be answered and every wish come true.<br>
+    I made this little website just to make your day a bit more special. 💗<br>
+    <span class="script" style="font-size:20px">— Amna</span>
+  </div>
+</section>
+
+<section class="page" id="p4">
+  <h2>Pop the balloons 🎈</h2>
+  <div id="balloons"></div>
+  <div id="msg">Tap a balloon</div>
+</section>
+
+<section class="page" id="p6">
+  <h1 class="script">Once again,<br>Happy Birthday<br>Burhan 🎂💗</h1>
+  <p class="sub">May you have a long life and endless happiness.<br>Keep smiling, always.<br><b>— Amna</b></p>
+  <button class="btn" onclick="show(6)">Fireworks 🎆</button>
+  <button class="btn" onclick="go(0)">Start over ↺</button>
+</section>
+
+<nav><button id="prev" aria-label="Previous">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Next">›</button></nav>
+
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- fireworks ---------- */
+const cv=$('#fw'),cx=cv.getContext('2d');let W,H,parts=[],rockets=[];
+function rs(){const d=devicePixelRatio||1;W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+rs();addEventListener('resize',rs);
+const cols=['#ff2d55','#ffd98a','#fff1dc','#f4b6c2','#ff6b81','#ffffff'];
+function burst(x,y){const c=cols[Math.random()*cols.length|0],c2=cols[Math.random()*cols.length|0];
+ for(let i=0;i<70;i++){const a=Math.random()*6.283,s=1+Math.random()*4.2;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:i%2?c:c2})}}
+function rocket(){rockets.push({x:innerWidth*(.15+Math.random()*.7),y:innerHeight,ty:innerHeight*(.15+Math.random()*.35)})}
+(function loop(){cx.clearRect(0,0,innerWidth,innerHeight);
+ rockets=rockets.filter(r=>{r.y-=7;cx.fillStyle='#ffd98a';cx.fillRect(r.x,r.y,2,8);if(r.y<=r.ty){burst(r.x,r.y);return false}return true});
+ parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.013;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.2,0,6.283);cx.fill();return p.l>0});
+ cx.globalAlpha=1;requestAnimationFrame(loop)})();
+function show(n){for(let i=0;i<n;i++)setTimeout(rocket,i*320)}
+setInterval(()=>{if(cur==0||cur==4)rocket()},900);
+addEventListener('pointerdown',e=>{if(!e.target.closest('button'))burst(e.clientX,e.clientY)});
+
+/* ---------- artwork ---------- */
+function teddy(name,pink){const id='g'+name;return `<svg viewBox="0 0 120 150"><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#6b3a2e" opacity=".6"/><rect width="8" height="4" fill="#6b3a2e" opacity=".6"/></pattern></defs>
+<circle cx="30" cy="28" r="16" fill="#d2975c"/><circle cx="30" cy="28" r="8" fill="#f0cfa0"/><circle cx="90" cy="28" r="16" fill="#d2975c"/><circle cx="90" cy="28" r="8" fill="#f0cfa0"/>
+<ellipse cx="60" cy="110" rx="38" ry="40" fill="#dcA569"/>
+<ellipse cx="22" cy="106" rx="12" ry="22" transform="rotate(-18 22 106)" fill="#d2975c"/><ellipse cx="98" cy="106" rx="12" ry="22" transform="rotate(18 98 106)" fill="#d2975c"/>
+<ellipse cx="32" cy="140" rx="21" ry="12" fill="#d2975c"/><ellipse cx="32" cy="141" rx="11" ry="7" fill="#fff1dc"/><ellipse cx="88" cy="140" rx="21" ry="12" fill="#d2975c"/><ellipse cx="88" cy="141" rx="11" ry="7" fill="#fff1dc"/>
+<circle cx="60" cy="52" r="34" fill="#dcA569"/><ellipse cx="60" cy="64" rx="16" ry="13" fill="#fff1dc"/><ellipse cx="60" cy="58" rx="6" ry="4.5" fill="#8a5a2b"/>
+<path d="M60 62v4M52 68q8 6 16 0" stroke="#8a5a2b" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="47" cy="46" r="3.4" fill="#2b1a14"/><circle cx="73" cy="46" r="3.4" fill="#2b1a14"/>
+${pink?'<path d="M36 18l-10-8v16zM36 18l10-8v16z" fill="#f4b6c2"/><circle cx="36" cy="18" r="3" fill="#e58aa0"/>':''}
+<path d="M60 86L40 76v20zM60 86l20-10v20z" fill="url(#${id})" stroke="#6b3a2e" stroke-width=".6"/><circle cx="60" cy="86" r="5" fill="url(#${id})" stroke="#6b3a2e" stroke-width=".6"/>
+<rect x="36" y="100" width="48" height="19" rx="9.5" fill="#fff1dc" stroke="#c9a27a"/><text x="60" y="114" text-anchor="middle" font-family="Pacifico,cursive" font-size="12" fill="#8f0f23">${name}</text></svg>`}
+function bow(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0L-22-12V12ZM0 0L22-12V12Z" fill="#e3a9b6"/><circle r="5" fill="#cf8d9c"/><path d="M-3 4L-10 30L-2 25ZM3 4L10 30L2 25Z" fill="#d79aa8"/></g>`}
+function cake(){let r='<svg viewBox="0 0 220 190"><ellipse cx="110" cy="162" rx="106" ry="17" fill="#f3ece0"/><path d="M25 88V150A85 18 0 0 0 195 150V88Z" fill="#fff1cf"/>';
+ for(let i=0;i<=10;i++){const a=Math.PI*i/10;r+=`<circle cx="${110+85*Math.cos(a)}" cy="${150+18*Math.sin(a)}" r="8" fill="#fff6dc" stroke="#ecdcb4"/>`}
+ r+='<ellipse cx="110" cy="88" rx="85" ry="26" fill="#fff7e0" stroke="#ecdcb4"/>';
+ r+='<path class="cut" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M110 88L152.5 110.5M110 88L95 113.6" stroke="#c98f9d" stroke-width="1.6"/><polygon class="hole" points="110,88 152.5,110.5 95.2,113.6" fill="#e6d4a4"/>';
+ [[62,84],[82,70],[140,70],[160,82],[74,100],[148,100],[110,70]].forEach(p=>r+=`<text x="${p[0]}" y="${p[1]}" font-size="9" fill="#f0a0b4" text-anchor="middle">♥</text>`);
+ r+='<text x="110" y="92" text-anchor="middle" font-family="Pacifico,cursive" font-size="15" fill="#e88aa0" transform="rotate(-5 110 88)">happy birthday</text>';
+ for(let i=0;i<=10;i++){const a=Math.PI*i/10;r+=`<circle cx="${110+85*Math.cos(a)}" cy="${88+26*Math.sin(a)}" r="9" fill="#fff6dc" stroke="#ecdcb4"/>`}
+ r+=bow(32,84,.8)+bow(188,84,.8)+bow(110,120,1.15);
+ r+='<g class="slice"><polygon points="110,88 152.5,110.5 95.2,113.6" fill="#fffaf0" stroke="#e0c9a0"/><polygon points="152.5,110.5 95.2,113.6 95.2,175 152.5,172" fill="#f5e6bd" stroke="#e0c9a0"/><text x="124" y="108" font-size="8" fill="#f0a0b4">♥</text></g></svg>';
+ return r}
+$('#tl').innerHTML=teddy('Amna',true);$('#tr').innerHTML=teddy('Burhan',false);
+$('#cakew').insertAdjacentHTML('afterbegin',cake());
+$('#ticks').innerHTML=[...Array(12)].map((_,i)=>`<line x1="50" y1="8" x2="50" y2="${i%3?11:13}" transform="rotate(${i*30} 50 50)"/>`).join('');
+$('#hl').innerHTML=[0,-8,-14,-14,-8,0].map((y,i)=>`<i style="--i:${i};--y:${y}px">♥</i>`).join('');const clockEl=$('#clock');$('#cakew').appendChild($('#knife'));
+
+/* ---------- cake sequence ---------- */
+const sc=$('#scene'),cap=$('#cap'),digi=$('#digi');let tm=[];const at=(f,ms)=>tm.push(setTimeout(f,ms));
+function resetCake(){tm.forEach(clearTimeout);tm=[];document.querySelectorAll('#hl i').forEach(h=>h.classList.remove('on'));sc.className='';cap.textContent='11:59 PM… 🕚';digi.textContent='11:59'}
+function startCake(){resetCake();
+ at(()=>sc.classList.add('in'),500);
+ at(()=>{sc.classList.add('tick');cap.textContent='Almost midnight… 🤫'},2600);
+ at(()=>{digi.textContent='12:00';cap.textContent='12:00! Happy Birthday 🔔';sc.classList.add('ring')},4300);
+ at(()=>{sc.classList.add('hop');cap.textContent='Cake cutting time 🎂'},5600);
+ at(()=>sc.classList.add('knife'),6200);
+ at(()=>sc.classList.add('cut'),6900);
+ at(()=>{sc.classList.add('sl');show(9);cap.textContent='Happy Birthday Burhan 💗'},9900);
+ at(()=>{sc.classList.add('tog');cap.textContent='Made with love 💗'},12000);
+ at(()=>{sc.classList.add('hl');document.querySelectorAll('#hl i').forEach((h,i)=>tm.push(setTimeout(()=>h.classList.add('on'),i*250)))},13800);
+ at(()=>sc.classList.add('done'),16000)}
+
+/* ---------- balloons ---------- */
+const wishes=['Keep smiling always 😄','May every dream come true ✨','Loads of happiness 💗','Health and peace 🌿','Everything you wish for 🎁'];
+const bc=['#ff2d55','#d9304f','#f4b6c2','#ffd98a','#c2183a'];
+$('#balloons').innerHTML=wishes.map((w,i)=>`<button class="bl" style="left:${6+i*18}%;top:${[30,120,20,140,70][i]}px;background:${bc[i]};animation-delay:${i*.5}s" data-w="${w}" aria-label="Balloon"></button>`).join('');
+document.querySelectorAll('.bl').forEach(b=>b.onclick=()=>{b.classList.add('pop');const r=b.getBoundingClientRect();burst(r.left+32,r.top+39);$('#msg').textContent=b.dataset.w});
+
+/* ---------- navigation ---------- */
+const pages=[...document.querySelectorAll('.page')];let cur=0;
+$('#dots').innerHTML=pages.map(()=>'<i></i>').join('');
+function go(n){cur=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.classList.toggle('on',i===cur));
+ document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i===cur));
+ $('#prev').disabled=cur==0;$('#next').disabled=cur==pages.length-1;
+ if(cur==1)startCake();else resetCake();if(cur==0||cur==4)show(4)}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+let sx=0;addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)go(cur+(d<0?1:-1))});
+go(0);
+</script>
+</body>
+</html>
